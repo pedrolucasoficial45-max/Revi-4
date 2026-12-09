@@ -145,6 +145,12 @@ nav button:hover .a-gear{transform:rotate(90deg)}
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.xc{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:16px;box-shadow:0 6px 16px rgba(29,63,160,.08);display:flex;flex-direction:column;gap:2px}.sg .xc b{font-size:1.8rem}
 .hr{display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px;margin-bottom:8px}.px{color:var(--ok);white-space:nowrap}
 #vt{display:block;white-space:pre-line;max-height:38vh;overflow:auto}
+
+.rvf{gap:0}.rvf>b{font-size:1.1rem;margin-bottom:8px}.rvf label{margin:16px 0 6px}.rvf .seg{margin:0}.rvf .big{margin-top:16px}
+.rvf textarea{font:inherit;color:inherit;resize:vertical;min-height:96px}
+.rc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rc .chip{border:1px solid var(--ln);cursor:pointer;max-width:100%;text-align:left;padding:6px 12px}
+.big:disabled{opacity:.6;cursor:default}
+nav button{min-width:0}
 </style>
 </head>
 <body>
@@ -322,19 +328,20 @@ const lvl=()=>Math.floor(XPD.tot/250)+1;
 const hs=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 const XR={tr:5,vel:10,br:15};
 function addXP(s,n,d,e){XPD.tot+=n;XPD[s]++;if(e){e.x+=n;e.n++}else{e={t:Date.now(),s,x:n,n:1};XPD.h.unshift(e);if(XPD.h.length>150)XPD.h.length=150}e.d=d;sx();return e}
-const IC={chart:'<path d="M4 20h16M7 17v-5M12 17V6M17 17v-8"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 012 2v12"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',trash:'<path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',mat:'<rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M6.5 8h11M10 8v7.5c0 1.4-.6 2.4-2 3M14.5 8v8c0 1.4.9 2.4 2.5 2.5" stroke-width="2.2"/><circle cx="17.5" cy="5.5" r="1.3" fill="currentColor" stroke="none"/><path d="M5 5.5h3M6.5 4v3" stroke-width="1.3" opacity=".7"/>',bio:'<path d="M7 3c0 4 10 5 10 9s-10 5-10 9" stroke-width="2.2"/><path d="M17 3c0 4-10 5-10 9s10 5 10 9" stroke-width="2.2" opacity=".55"/><path d="M8 4.3h8M9.3 6.2h5.4M9.2 9.8h5.6M7.7 12h8.6M9.4 14.2h5.2M8 19.7h8" stroke-width="1.4" opacity=".75"/>',fis:'<g stroke-width="1.5"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/><circle cx="22" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="7" cy="3.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="7" cy="20.6" r="1.5" fill="currentColor" stroke="none"/>',qui:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9"/>',his:'<path d="M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>',geo:'<circle cx="12" cy="12" r="9.2" fill="currentColor" fill-opacity=".14"/><path d="M7.5 8.5c1.2-2 3.2-2.6 4.2-1.6.8.8 0 2-1 2.6-.9.5-.7 1.6-1.6 2-.9.3-2.4-.6-1.6-3z" fill="currentColor" fill-opacity=".75" stroke="none"/><path d="M14 12.5c1.4-.6 3-.2 3.6.9.6 1.2-.3 2.6-1.6 3.1-1.2.4-2.3-.2-2.6-1.2-.3-1 0-2.2.6-2.8z" fill="currentColor" fill-opacity=".75" stroke="none"/><ellipse cx="12" cy="12" rx="4" ry="9.2" stroke-width="1.2" opacity=".6"/><path d="M3.2 12h17.6" stroke-width="1.2" opacity=".6"/>',lin:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',fil:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z"/>',soc:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/>'};
+const IC={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',chart:'<path d="M4 20h16M7 17v-5M12 17V6M17 17v-8"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 012 2v12"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',trash:'<path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',mat:'<rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M6.5 8h11M10 8v7.5c0 1.4-.6 2.4-2 3M14.5 8v8c0 1.4.9 2.4 2.5 2.5" stroke-width="2.2"/><circle cx="17.5" cy="5.5" r="1.3" fill="currentColor" stroke="none"/><path d="M5 5.5h3M6.5 4v3" stroke-width="1.3" opacity=".7"/>',bio:'<path d="M7 3c0 4 10 5 10 9s-10 5-10 9" stroke-width="2.2"/><path d="M17 3c0 4-10 5-10 9s10 5 10 9" stroke-width="2.2" opacity=".55"/><path d="M8 4.3h8M9.3 6.2h5.4M9.2 9.8h5.6M7.7 12h8.6M9.4 14.2h5.2M8 19.7h8" stroke-width="1.4" opacity=".75"/>',fis:'<g stroke-width="1.5"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/><circle cx="22" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="7" cy="3.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="7" cy="20.6" r="1.5" fill="currentColor" stroke="none"/>',qui:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9"/>',his:'<path d="M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>',geo:'<circle cx="12" cy="12" r="9.2" fill="currentColor" fill-opacity=".14"/><path d="M7.5 8.5c1.2-2 3.2-2.6 4.2-1.6.8.8 0 2-1 2.6-.9.5-.7 1.6-1.6 2-.9.3-2.4-.6-1.6-3z" fill="currentColor" fill-opacity=".75" stroke="none"/><path d="M14 12.5c1.4-.6 3-.2 3.6.9.6 1.2-.3 2.6-1.6 3.1-1.2.4-2.3-.2-2.6-1.2-.3-1 0-2.2.6-2.8z" fill="currentColor" fill-opacity=".75" stroke="none"/><ellipse cx="12" cy="12" rx="4" ry="9.2" stroke-width="1.2" opacity=".6"/><path d="M3.2 12h17.6" stroke-width="1.2" opacity=".6"/>',lin:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',fil:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z"/>',soc:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/>'};
 const ic=(k,c='')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${(IC[k]||'').replace(/<(path|rect|circle|ellipse)\b/g,'<$1 pathLength="1"')}</svg>`;
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',3800)}
 function hd(t,b,x=''){return `<div class="hd">${b?`<button class="bk" onclick="${b}" aria-label="Voltar">←</button>`:''}<span class="sp">${t}</span>${x}</div>`}
 function page(h,st){clearInterval(iv);kh=null;document.body.className=st?'st':'';$('#app').innerHTML=h;scrollTo(0,0);
-$('#nv').innerHTML=[['home','home','Início'],['central','cards','Revisão'],['rad','chat','RAD'],['quiz','calc','Speed'],['prog','chart','XP'],['cfg','gear','Config']].map(([k,i,n])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"><i>${ic(i,'a-'+i)}</i>${n}</button>`).join('')}
+$('#nv').innerHTML=[['home','home','Início'],['central','cards','Revisão'],['agenda','cal','Agenda'],['rad','chat','RAD'],['quiz','calc','Speed'],['prog','chart','XP'],['cfg','gear','Config']].map(([k,i,n])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"><i>${ic(i,'a-'+i)}</i>${n}</button>`).join('')}
 onkeydown=e=>kh&&kh(e);
-function go(k){tab=k;({home,central,rad,quiz,prog,cfg})[k]()}
+function go(k){tab=k;({home,central,agenda,rad,quiz,prog,cfg})[k]()}
 function home(){page(`<div class="hero"><h1>Bora continuar sua preparação?</h1><p>Você consegue!</p><div>Nível ${lvl()} · ${XPD.tot%250} / 250 XP</div><div class="bar"><i style="width:${(XPD.tot%250)/2.5}%"></i></div></div><h2>Atalhos</h2><div class="tiles">
 <button class="tile" onclick="central()"><i class="ti" style="--c:#F59A0B">${ic('cards','a-cards')}</i><span><b>Revisão</b><span class="mu">Flashcards de todas as matérias</span></span><span class="go">›</span></button>
 <button class="tile" onclick="go('rad')"><i class="ti" style="--c:#1D3FA0">${ic('chat','a-chat')}</i><span><b>RAD Interativo</b><span class="mu">Dê aula para a IA e converse sobre a matéria</span></span><span class="go">›</span></button>
 <button class="tile" onclick="go('quiz')"><i class="ti" style="--c:#3B82F6">${ic('calc','a-calc')}</i><span><b>Math Speed</b><span class="mu">Cálculo rápido, 100 níveis em cada operação</span></span><span class="go">›</span></button>
-<button class="tile" onclick="go('prog')"><i class="ti" style="--c:#F5B301">${ic('chart','a-chart')}</i><span><b>Meu progresso</b><span class="mu">XP, nível e histórico</span></span><span class="go">›</span></button></div>`)}
+<button class="tile" onclick="go('prog')"><i class="ti" style="--c:#F5B301">${ic('chart','a-chart')}</i><span><b>Meu progresso</b><span class="mu">XP, nível e histórico</span></span><span class="go">›</span></button>
+<button class="tile" onclick="go('agenda')"><i class="ti" style="--c:#1F9D5A">${ic('cal','a-cal')}</i><span><b>Agenda de revisões</b><span class="mu">${dueN()?dueN()+' para revisar hoje':'Registre o que revisou e veja quando rever'}</span></span><span class="go">›</span></button></div>`)}
 function central(){tab='central';page(hd('Central de Revisão')+`<p class="mu" style="margin-top:-6px">Escolha uma matéria para revisar.</p><div class="cvs">${S.map((s,i)=>`<button class="cv" style="--c:${s[2]};--d:${i}" onclick="subj('${s[0]}')"><i>${ic(s[0])}</i><small>Flash cards de</small><b>${s[1]}</b></button>`).join('')}</div>`)}
 const SUB={'Fundamentos da Matemática':['Conjuntos numéricos','Frações','Potenciação e radiciação','MMC e MDC','Operações e expressões numéricas','Notação científica'],
 'Razão, Proporção e Regra de Três':['Razão e proporção','Grandezas direta e inversamente proporcionais','Regra de três simples','Regra de três composta','Escalas e divisão proporcional'],
@@ -493,6 +500,70 @@ const save=()=>localStorage.setItem('cfg',JSON.stringify({p:$('#pv').value,k:$('
 $('#tv').onclick=async()=>{try{save()}catch(e){}stopAll();await new Promise(r=>setTimeout(r,160));toast(gc().v==='dev'?'Tocando a voz do aparelho…':'Gerando a voz…');await speak('Oi! Eu sou o Revi. Bora estudar? Me conta o que você viu hoje.')};
 $('#sv').onclick=()=>{try{save();toast('Salvo neste aparelho ✓')}catch(e){toast('Não foi possível salvar.')}};
 $('#ts').onclick=async()=>{try{save()}catch(e){}toast('Testando…');try{await ai([{r:'user',t:'Diga só: ok'}],'Responda curto.');toast('Chave funcionando ✓')}catch(e){toast(e.message)}}}
+
+/* ===== Agenda de revisões espaçadas ===== */
+const RV=()=>{const o=LS('rv',{items:[]});if(!Array.isArray(o.items))o.items=[];return o};
+const RVs=o=>SS('rv',o);
+const addD=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('sv-SE')};
+const dif=d=>Math.round((new Date(d+'T12:00:00')-new Date(dy()+'T12:00:00'))/864e5);
+const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'}).replace(/\./g,'');
+const dueN=()=>RV().items.filter(x=>dif(x.due)<=0).length;
+const QL={f:['Fácil','😄','#1F9D5A'],m:['Médio','😐','#F5B301'],d:['Difícil','😣','#E04B4B']};
+let RS=null,rq=null;
+function base(v,q){
+if(q==='d')return Math.max(1,Math.min(10,Math.round(v*.3)));
+if(q==='m')return v?Math.max(v+1,Math.round(v*1.6)):3;
+return v?Math.min(365,Math.max(3,Math.round(v*2.2))):7}
+const RSYS='Você ajuda um aluno do Enem a agendar revisões espaçadas. Receberá o conteúdo, a qualidade da revisão (Fácil, Médio ou Difícil), o relato do aluno, o histórico e um intervalo-base em dias calculado pelo app. Decida em quantos dias o aluno deve revisar de novo. Regras: Fácil sem dificuldades relatadas pode manter ou aumentar o intervalo-base; Médio fica perto do base; Difícil, ou relato de travas, confusão, esquecimento ou erros, encurta o intervalo (o relato pode pesar mais do que a nota escolhida); relato muito positivo pode alongar um pouco. Fique entre metade e 1,5 vez o intervalo-base, em número inteiro, mínimo 1. Responda SOMENTE com JSON válido, sem markdown, neste formato: {"dias":número,"motivo":"uma frase curta e direta, em português do Brasil, explicando a decisão","foco":"o que revisar primeiro na próxima vez, em poucas palavras, ou vazio"}';
+async function rvAI(it,q,note,b){
+const hist=(it.h||[]).slice(-4).map(h=>h.d+': '+QL[h.q][0]+', '+h.iv+' dias'+(h.x?' ('+h.x.slice(0,120)+')':'')).join('; ')||'primeira revisão';
+const msg='Conteúdo: '+it.t+'\nQualidade: '+QL[q][0]+'\nRelato do aluno: '+(note||'(sem relato)')+'\nIntervalo anterior: '+(it.iv||0)+' dias\nRevisões já feitas: '+(it.n||0)+'\nHistórico recente: '+hist+'\nIntervalo-base: '+b+' dias';
+const lo=Math.max(1,Math.floor(b/2));let hi=Math.max(lo,Math.ceil(b*1.5));if(q==='d')hi=Math.min(hi,10);
+try{const r=await ai([{r:'user',t:msg}],RSYS,1,2000);
+const m=String(r).match(/\{[\s\S]*\}/);const j=JSON.parse(m[0]),n=Math.round(+j.dias);if(!isFinite(n))throw new Error('resposta sem número de dias');
+return{dias:Math.min(hi,Math.max(lo,n)),motivo:String(j.motivo||'').slice(0,240),foco:String(j.foco||'').slice(0,140),ia:1}}
+catch(e){return{dias:b,motivo:'',foco:'',ia:0,err:String((e&&e.message)||'').slice(0,120)}}}
+const sumRow=r=>`<div class="xc" style="margin-bottom:10px;border-left:6px solid ${QL[r.q][2]}"><b>${esc(r.t)}</b><span>Próxima revisão: <b>${fd(r.due)}</b> (em ${r.dias} dia${r.dias===1?'':'s'})</span>${r.motivo?`<span class="mu">${esc(r.motivo)}</span>`:''}${r.foco?`<span class="mu">Comece por: ${esc(r.foco)}</span>`:''}${r.ia?'':`<span class="mu">Sem IA, usei o cálculo padrão.${r.err?' ('+esc(r.err)+')':''}</span>`}</div>`;
+function agenda(){tab='agenda';
+const it=RV().items.slice().sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0),late=it.filter(x=>dif(x.due)<=0),next=it.filter(x=>dif(x.due)>0);
+const row=x=>{const d=dif(x.due),lab=d<0?'atrasada '+(-d)+' dia'+(d===-1?'':'s'):d===0?'hoje':d===1?'amanhã':'em '+d+' dias',q=QL[x.q]||QL.m;
+return `<div class="rw"><button class="row" onclick="rvStart('${x.id}')"><span style="flex:1;min-width:0"><b>${esc(x.t)}</b><br><span class="chip">${q[1]} ${q[0]}</span> <span class="chip">${fd(x.due)} · ${lab}</span></span><span>›</span></button><button class="ib dl" aria-label="Excluir" onclick="rvDel('${x.id}')">${ic('trash')}</button></div>`};
+page(hd('Agenda de revisões')+`<div class="hero"><h1>${late.length?late.length+' para revisar hoje':'Nada vencido hoje 🎉'}</h1><p>${it.length?'Toque em um conteúdo para revisar e registrar como foi.':'Registre o que você revisou e o app diz quando rever.'}</p><button class="big" onclick="rvStart()">Iniciar sessão de revisão</button></div>`
++(late.length?'<h2>Para revisar agora</h2>'+late.map(row).join(''):'')
++(next.length?'<h2>Próximas</h2>'+next.map(row).join(''):''))}
+function rvDel(id){if(!confirm('Excluir este conteúdo da agenda?'))return;const o=RV();o.items=o.items.filter(x=>x.id!==id);RVs(o);agenda()}
+function rvStart(id){RS={t0:Date.now(),done:[]};rq=null;const x=id&&RV().items.find(i=>i.id===id);rvSes(x?x.t:'')}
+const rvTick=()=>{const e=$('#tm');if(e&&RS){const s=Math.floor((Date.now()-RS.t0)/1000);e.textContent=[s/3600|0,s/60%60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':')}};
+function rvSes(pre){tab='agenda';if(!RS)RS={t0:Date.now(),done:[]};rq=null;
+const its=RV().items,due=its.filter(x=>dif(x.due)<=0).slice(0,8);
+page(hd('Sessão de revisão','agenda()','<span class="chip" id="tm">00:00:00</span>')
++(RS.done.length?'<h2 style="margin-top:6px">Registrados nesta sessão</h2>'+RS.done.map(sumRow).join(''):'')
++`<div class="xc rvf"><b>O que você revisou?</b><input class="cf" id="rt" list="rl" maxlength="80" autocomplete="off" placeholder="Ex.: Genética, Leis de Mendel" value="${esc(pre||'')}"><datalist id="rl">${its.map(x=>`<option value="${esc(x.t)}">`).join('')}</datalist>`
++(due.length?`<div class="mu" style="margin-top:10px">Vencidos, toque para escolher:</div><div class="rc">${due.map(x=>`<button class="chip" onclick="rvPick('${x.id}')">${esc(x.t)}</button>`).join('')}</div>`:'')
++`<label>Como foi a revisão?</label><div class="seg" id="rq">${['f','m','d'].map(k=>`<button data-q="${k}" onclick="rvQ('${k}')">${QL[k][1]} ${QL[k][0]}</button>`).join('')}</div>`
++`<label for="rn">Conte como foi (opcional)</label><textarea class="cf" id="rn" rows="4" maxlength="800" placeholder="Ex.: travei na fórmula, confundi dois conceitos, errei 3 questões..."></textarea>`
++`<button class="big" id="rs" onclick="rvReg()">Registrar e calcular a próxima revisão</button></div>`
++`<button class="big sec" onclick="rvEnd()">Encerrar sessão</button>`);
+rvTick();iv=setInterval(rvTick,1000)}
+function rvPick(id){const x=RV().items.find(i=>i.id===id),e=$('#rt');if(x&&e)e.value=x.t}
+function rvQ(k){rq=k;document.querySelectorAll('#rq button').forEach(b=>{const on=b.dataset.q===k;b.classList.toggle('on',on);b.style.background=on?QL[k][2]:'';b.style.color=on?(k==='m'?'#14213D':'#fff'):''})}
+async function rvReg(){
+const t=($('#rt').value||'').replace(/\s+/g,' ').trim().slice(0,80),note=($('#rn').value||'').trim().slice(0,800);
+if(!t){toast('Digite o que você revisou.');return}
+if(!rq){toast('Escolha: Fácil, Médio ou Difícil.');return}
+const q=rq,k=t.toLowerCase(),cur=RV().items.find(x=>x.t.toLowerCase()===k)||{id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,iv:0,n:0,h:[],c:dy()};
+const b=base(cur.iv||0,q),btn=$('#rs');btn.disabled=true;btn.textContent='Calculando…';
+const r=await rvAI(cur,q,note,b),d=dy(),o=RV();
+let it=o.items.find(x=>x.id===cur.id);if(!it){it={id:cur.id,t:cur.t,iv:0,n:0,h:[],c:d};o.items.push(it)}
+it.h=(it.h||[]).concat([{d,q,x:note,iv:r.dias,why:r.motivo}]).slice(-12);
+it.iv=r.dias;it.n=(it.n||0)+1;it.q=q;it.due=addD(d,r.dias);it.foco=r.foco;it.why=r.motivo;RVs(o);
+if(RS)RS.done.push({id:it.id,t:it.t,q,dias:r.dias,due:it.due,motivo:r.motivo,foco:r.foco,ia:r.ia,err:r.err});
+toast('Próxima revisão: '+fd(it.due));
+if($('#rt'))rvSes('')}
+function rvEnd(){const r=RS;RS=null;rq=null;
+if(!r||!r.done.length){agenda();toast('Sessão encerrada sem registros.');return}
+const mins=Math.max(1,Math.round((Date.now()-r.t0)/60000)),n=r.done.length;
+page(hd('Sessão encerrada')+`<div class="end" style="padding-top:10px"><div class="tr">✅</div><h1>${n} revisão${n===1?'':'ões'} registrada${n===1?'':'s'} em ${mins} min</h1></div>`+r.done.map(sumRow).join('')+`<button class="big" onclick="agenda()">Ver agenda</button>`)}
 try{Object.assign(D,JSON.parse(localStorage.getItem('decks2')||'{}'))}catch(e){}
 home();
 </script>
